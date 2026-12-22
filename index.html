@@ -73,7 +73,7 @@ questions.forEach((q,i)=>{
       if(box.dataset.answered==='true') return;
       box.dataset.answered='true';
       const all=[...options.children];
-      all.for[j].classList.add(j===q.answer?'correct':'wrong');
+      all[j].classList.add(j===q.answer?'correct':'wrong');
       if(j===q.answer){ box.querySelector('.feedback').textContent='إجابة صحيحة 🌟'; box.querySelector('.feedback').style.color='var(--green)'; }
       else { all[q.answer].classList.add('correct'); box.querySelector('.feedback').textContent='إجابة غير صحيحة — الإجابة الصحيحة مظللة بالأخضر'; box.querySelector('.feedback').style.color='var(--red)'; }
     });
