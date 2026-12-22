@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تحدّي عالمة الأحياء 🌷</title>
+  <style>
+    :root { --pink:#d84b82; --dark:#4b2142; --cream:#fff8fb; --green:#2e8b57; --red:#b33a3a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Tahoma,Arial,sans-serif; background:linear-gradient(135deg,#fff5fa,#f3fbf7); color:var(--dark); }
+    .container { max-width:760px; margin:24px auto; padding:16px; }
+    .card { background:white; border-radius:24px; padding:28px; box-shadow:0 14px 40px rgba(121,60,94,.12); }
+    h1 { margin-top:0; text-align:center; color:var(--pink); }
+    .intro { text-align:center; line-height:1.8; }
+    label { display:block; margin:18px 0 8px; font-weight:bold; }
+    input { width:100%; padding:13px; border:2px solid #edd9e5; border-radius:12px; font-size:16px; }
+    .question { border-top:1px solid #f2dfe9; margin-top:22px; padding-top:20px; }
+    .level { display:inline-block; border-radius:999px; padding:5px 10px; font-size:12px; margin-bottom:8px; }
+    .easy { background:#dcf7e7; color:#27734a; }
+    .medium { background:#fff1c7; color:#8a6411; }
+    .hard { background:#ffe0e5; color:#9e2f46; }
+    .options { display:grid; gap:9px; }
+    .option { border:2px solid #eedfe7; background:#fff; border-radius:12px; padding:12px; cursor:pointer; text-align:right; }
+    .option:hover { border-color:#d84b82; }
+    .option.correct { background:#e1f5e8; border-color:var(--green); }
+    .option.wrong { background:#fde7e7; border-color:var(--red); }
+    .feedback { min-height:24px; margin-top:9px; font-weight:bold; }
+    button { width:100%; border:0; border-radius:14px; background:var(--pink); color:white; padding:14px; font-size:18px; font-weight:bold; cursor:pointer; margin-top:24px; }
+    button:hover { background:#c43d73; }
+    #result { display:none; margin-top:24px; border-radius:18px; background:var(--cream); padding:22px; text-align:center; }
+    .score { font-size:38px; color:var(--pink); font-weight:bold; }
+  </style>
+</head>
+<body>
+<main class="container">
+  <section class="card">
+    <h1>تحدّي عالمة الأحياء 🌷</h1>
+    <p class="intro">راجعي المفاهيم الأساسية في الفصل الأول، واختاري إجابة واحدة لكل سؤال.</p>
+    <label for="studentName">اسم الطالبة</label>
+    <input id="studentName" type="text" placeholder="اكتبي اسمك هنا">
+    <div id="quiz"></div>
+    <button id="finish" type="button">عرض النتيجة النهائية</button>
+    <div id="result"></div>
+  </section>
+</main>
+<script>
+const questions = [
+ {level:'easy',text:'ما الذي يميز الكائن الحي عن الجماد؟',options:['النمو والاستجابة للبيئة','وجود لون ثابت فقط','الحركة من مكان لآخر دائمًا','الاحتفاظ بالشكل'],answer:0},
+ {level:'easy',text:'ما الوحدة الأساسية لبنية الكائنات الحية ووظائفها؟',options:['الخلية','العضو','الجهاز','الجزيء'],answer:0},
+ {level:'easy',text:'أي العملية تعني المحافظة على بيئة داخلية مستقرة؟',options:['التمثيل الضوئي','التوازن الداخلي','التكاثر','الانتشار'],answer:1},
+ {level:'easy',text:'ما اسم علم دراسة الكائنات الحية؟',options:['الكيمياء','الفيزياء','الأحياء','الجيولوجيا'],answer:2},
+ {level:'easy',text:'أي مما يلي مثال على استجابة الكائن الحي؟',options:['نمو جذور النبات نحو الماء','حجر في مكانه','تغير لون الدفتر','انكسار المرآة'],answer:0},
+ {level:'medium',text:'لماذا تعد الخلية أساسًا للحياة؟',options:['لأنها تستطيع تنفيذ عمليات الحياة','لأنها كبيرة دائمًا','لأنها تتكون من حجر','لأنها لا تتغير'],answer:0},
+ {level:'medium',text:'ما الفرق الأساسي بين التكاثر اللاجنسي والجنسي؟',options:['المتوسطات والتركيزات','اختلاف الأبوين واحتياج واحد أم اثنين','حجم الكائن فقط','نوع الغذاء فقط'],answer:1},
+ {level:'medium',text:'أي مستوى التنظيم يأتي مباشرة بعد الخلية؟',options:['النسيج','الجهاز','الكائن','المجتمع'],answer:0},
+ {level:'medium',text:'ما دور الغدة التي تفرز هرمونات لتنظيم عمل الجسم؟',options:['تنفيذ التوازن الداخلي','انتاج الهواء','تجميد الدم','إنتاج الحجر'],answer:0},
+ {level:'medium',text:'لماذا يعتمد العلماء على الملاحظة التجريبية؟',options:['للحصول على أدلة قابلة للاختبار','للتخمين فقط','لتجنب جمع البيانات','لإثبات رأي الشخص مسبقًا'],answer:0},
+ {level:'hard',text:'سلسلة التنظيم الأحيائي الصحيحة تبدأ من:',options:['خلية ← نسيج ← عضو ← جهاز ← كائن حي','كائن حي ← عضو ← خلية ← نسيج','جهاز ← كائن حي ← نسيج ← خلية','نسيج ← كائن حي ← عضو ← خلية'],answer:0},
+ {level:'hard',text:'إذا زادت درجة حرارة جسم الإنسان زاد تعرقه؛ ما نوع وظيفة ذلك؟',options:['آلية للحفاظ على التوازن الداخلي','عملية تكاثر','دورة كربونية','انعزال أحيائي'],answer:0},
+ {level:'hard',text:'كيف يميز البحث العلمي الاستدلال من الادعاء غير القابل للاختبار؟',options:['وجود تنبؤات قابلة للاختبار وأدلة قابلة للتكرار','اعتماد رأي شخص مشهور','عدم وجود بيانات','كثرة العبارات اللفظية'],answer:0},
+ {level:'hard',text:'عندما يتغير الصدأ مع درجة الحرارة والضوء، ما المتغير الذي يقاس؟',options:['المتغير التابع','المتغير المستقل','المتغير الثابت','المجموعة الضابطة'],answer:0},
+ {level:'hard',text:'لماذا تعد المعلومات الوراثية مهمة للكائنات الحية؟',options:['لأنها تحفظ التعليمات وتنتقل للأجيال','لأنها تغير طبيعة الصخر','لأنها توقف النمو','لأنها تمثل الطاقة الشمسية فقط'],answer:0}
+];
+const labels={easy:'سهل',medium:'متوسط',hard:'صعب'};
+const quiz=document.getElementById('quiz');
+questions.forEach((q,i)=>{
+  const box=document.createElement('section'); box.className='question'; box.dataset.answered='false';
+  box.innerHTML=`<span class="level ${q.level}">${labels[q.level]}</span><h3>${i+1}. ${q.text}</h3><div class="options"></div><div class="feedback"></div>`;
+  const options=box.querySelector('.options');
+  q.options.forEach((text,j)=>{
+    const btn=document.createElement('button'); btn.type='button'; btn.className='option'; btn.textContent=text;
+    btn.addEventListener('click',()=>{
+      if(box.dataset.answered==='true') return;
+      box.dataset.answered='true';
+      const all=[...options.children];
+      all.for[j].classList.add(j===q.answer?'correct':'wrong');
+      if(j===q.answer){ box.querySelector('.feedback').textContent='إجابة صحيحة 🌟'; box.querySelector('.feedback').style.color='var(--green)'; }
+      else { all[q.answer].classList.add('correct'); box.querySelector('.feedback').textContent='إجابة غير صحيحة — الإجابة الصحيحة مظللة بالأخضر'; box.querySelector('.feedback').style.color='var(--red)'; }
+    });
+    options.appendChild(btn);
+  });
+  quiz.appendChild(box);
+});
+document.getElementById('finish').addEventListener('click',()=>{
+  let score=0;
+  document.querySelectorAll('.question').forEach((box,i)=>{
+    if(box.querySelector('.feedback').textContent.startsWith('إجابة صحيحة')) score++;
+  });
+  const name=document.getElementById('studentName').value.trim()||'الطالبة العزيزة';
+  let evaluation;
+  if(score>=13) evaluation='ممتاز 🌟 مستوى متميز واستعداد رائع للمزيد.';
+  else if(score>=10) evaluation='جيد جدًا 🌷 تحتاجين مراجعة بسيطة لبعض المفاهيم.';
+  else if(score>=7) evaluation='جيد 🌱 راجعي الأسئلة غير الصحيحة وحاولي مرة أخرى.';
+  else evaluation='تحتاجين إلى مراجعة إضافية 📚 ابدئي بالنقاط الأساسية ثم أعيدي المحاولة.';
+  const result=document.getElementById('result');
+  result.style.display='block';
+  result.innerHTML=`<h2>${name}</h2><div class="score">${score} / ${questions.length}</div><p>${evaluation}</p>`;
+  result.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
